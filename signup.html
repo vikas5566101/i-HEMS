@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup - i-HEMS</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .signup-box {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 350px;
+    }
+    h1 {
+      text-align: center;
+      color: #16a34a;
+      margin-bottom: 0.3rem;
+    }
+    p.subtitle {
+      text-align: center;
+      font-size: 0.9em;
+      color: #555;
+      margin-bottom: 1.5rem;
+    }
+    h2 { text-align: center; margin-bottom: 1rem; }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #16a34a;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover { background: #15803d; }
+    .error { color: red; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <div class="signup-box">
+    <h1>Welcome to i-HEMS</h1>
+    <p class="subtitle">Integrated Hybrid Energy Management System</p>
+
+    <h2>Register</h2>
+    <form id="signupForm">
+      <input type="text" id="newUsername" placeholder="Choose a username" required />
+      <input type="email" id="newEmail" placeholder="Enter your email" required />
+      <input type="password" id="newPassword" placeholder="Choose a password" required />
+      <button type="submit">Sign Up</button>
+      <p class="error" id="signupMsg"></p>
+    </form>
+    <p style="text-align:center;">Already have an account? <a href="login.html">Login</a></p>
+  </div>
+
+  <script>
+    const signupForm = document.getElementById("signupForm");
+    const signupMsg = document.getElementById("signupMsg");
+
+    signupForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const username = document.getElementById("newUsername").value.trim();
+      const email = document.getElementById("newEmail").value.trim();
+      const password = document.getElementById("newPassword").value.trim();
+
+      if(localStorage.getItem(username)) {
+        signupMsg.textContent = "⚠️ Username already exists!";
+        return;
+      }
+
+      // Save user as JSON object
+      const userData = { email, password };
+      localStorage.setItem(username, JSON.stringify(userData));
+
+      signupMsg.style.color = "green";
+      signupMsg.textContent = "✅ Account created! Redirecting...";
+
+      setTimeout(() => {
+        window.location.href = "login.html";
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

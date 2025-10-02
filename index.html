@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid Renewable Energy Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+     Navigation Bar 
+    <nav class="navbar" >
+
+        <div class="nav-container">
+            
+            <div class="nav-brand">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+                <span>i-HEMS <sub style="text-decoration: none; font-size: 10px;">Integrated Hybrid Energy Management System</sub></span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-page="dashboard">Dashboard</a>
+                <a href="#" class="nav-link" data-page="reports">Reports</a>
+                <a href="#" class="nav-link" data-page="settings">Settings</a>
+            </div>
+            <button id="logoutBtn">Logout</button>
+
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" >
+                
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/>
+                    <line x1="12" y1="1" x2="12" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/>
+                    <line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+     Dashboard Page 
+    <main class="page active" id="dashboardPage">
+        <div class="container">
+            <header class="page-header">
+                <h1>Energy Dashboard</h1>
+                <p class="subtitle">Real-time monitoring of renewable energy systems</p>
+            </header>
+
+             Real-time Metrics 
+            <section class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon solar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"/>
+                            <line x1="12" y1="1" x2="12" y2="3"/>
+                            <line x1="12" y1="21" x2="12" y2="23"/>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                            <line x1="1" y1="12" x2="3" y2="12"/>
+                            <line x1="21" y1="12" x2="23" y2="12"/>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Solar Generation</h3>
+                        <p class="metric-value" id="solarValue">0 kW</p>
+                        <span class="metric-trend" id="solarTrend"></span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon wind">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>
+                        </svg>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Wind Generation</h3>
+                        <p class="metric-value" id="windValue">0 kW</p>
+                        <span class="metric-trend" id="windTrend"></span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon battery">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="1" y="6" width="18" height="12" rx="2" ry="2"/>
+                            <line x1="23" y1="13" x2="23" y2="11"/>
+                        </svg>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Battery SOC</h3>
+                        <p class="metric-value" id="batteryValue">0%</p>
+                        <span class="metric-trend" id="batteryTrend"></span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon grid">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Grid Status</h3>
+                        <p class="metric-value" id="gridValue">0 kW</p>
+                        <span class="metric-trend" id="gridTrend"></span>
+                    </div>
+                </div>
+            </section>
+
+             Alerts & Recommendations 
+            <section class="alerts-section">
+                <h2>Recommendations</h2>
+                <div class="alerts-container" id="alertsContainer">
+                    <div class="alert info">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="16" x2="12" y2="12"/>
+                            <line x1="12" y1="8" x2="12.01" y2="8"/>
+                        </svg>
+                        <span>Initializing system...</span>
+                    </div>
+                </div>
+            </section>
+
+             Charts Grid 
+            <section class="charts-grid">
+                <div class="chart-card">
+                    <h3>Solar vs Demand</h3>
+                    <canvas id="solarChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Wind vs Demand</h3>
+                    <canvas id="windChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Battery State of Charge</h3>
+                    <canvas id="batteryChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Energy Mix</h3>
+                    <canvas id="energyMixChart"></canvas>
+                </div>
+            </section>
+        </div>
+    </main>
+
+     Reports Page 
+    <main class="page" id="reportsPage">
+        <div class="container">
+            <header class="page-header">
+                <h1>Energy Reports</h1>
+                <p class="subtitle">Download and analyze your energy data</p>
+            </header>
+
+            <section class="reports-section">
+                <div class="report-card">
+                    <h3>Current Session Summary</h3>
+                    <div class="report-stats">
+                        <div class="stat">
+                            <span class="stat-label">Total Solar Generated</span>
+                            <span class="stat-value" id="totalSolar">0 kWh</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Total Wind Generated</span>
+                            <span class="stat-value" id="totalWind">0 kWh</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Total Demand</span>
+                            <span class="stat-value" id="totalDemand">0 kWh</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Grid Import/Export</span>
+                            <span class="stat-value" id="totalGrid">0 kWh</span>
+                        </div>
+                    </div>
+                    <button class="download-btn" id="downloadCsv">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        Download CSV Report
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+     Settings Page 
+    <main class="page" id="settingsPage">
+        <div class="container">
+            <header class="page-header">
+                <h1>Settings</h1>
+                <p class="subtitle">Configure your dashboard preferences</p>
+            </header>
+
+            <section class="settings-section">
+                <div class="setting-card">
+                    <h3>Display Settings</h3>
+                    <div class="setting-item">
+                        <label for="updateInterval">Update Interval (seconds)</label>
+                        <input type="number" id="updateInterval" min="1" max="60" value="5">
+                    </div>
+                    <div class="setting-item">
+                        <label for="themePreference">Theme</label>
+                        <select id="themePreference">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                            <option value="auto">Auto</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="setting-card">
+                    <h3>Simulation Settings</h3>
+                    <div class="setting-item">
+                        <label for="maxSolar">Max Solar Capacity (kW)</label>
+                        <input type="number" id="maxSolar" min="10" max="500" value="100">
+                    </div>
+                    <div class="setting-item">
+                        <label for="maxWind">Max Wind Capacity (kW)</label>
+                        <input type="number" id="maxWind" min="10" max="500" value="80">
+                    </div>
+                    <div class="setting-item">
+                        <label for="batteryCapacity">Battery Capacity (kWh)</label>
+                        <input type="number" id="batteryCapacity" min="10" max="200" value="50">
+                    </div>
+                </div>
+
+                <button class="save-btn" id="saveSettings">Save Settings</button>
+            </section>
+        </div>
+    </main>
+    <script src="components/ui/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
